@@ -61,6 +61,17 @@ class UsuarioController{
         header('Location: /../index.php');
         exit();
     }
+
+    public function deletar(){
+        $id = $_POST['id_usuario'];
+
+        $this->usuario->deletar($id);
+
+        header('Location: /../login.php');
+        exit();
+
+        //fazer verificação de seu o nome está correto no if
+    }
 }
 
 $usuario = new Usuario($conn);
