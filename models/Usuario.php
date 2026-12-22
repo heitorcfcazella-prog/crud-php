@@ -1,7 +1,5 @@
 <?php
 
-require __DIR__ . "/../includes/db.php";
-
 class Usuario{
     private $id, $nome, $email, $senha;
     private PDO $conn;
