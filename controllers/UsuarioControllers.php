@@ -13,6 +13,29 @@ class UsuarioController{
         $this->usuario = $usuario;
     }
 
+    public function login(){
+        $email = filter_var(trim($_POST['email']),FILTER_VALIDATE_EMAIL);
+        $senha = $_POST['senha'];
+
+        if (!$email || empty($senha)) {
+            die("E-mail ou senha inválidos.");
+        }
+
+        $dados = $this->usuario->buscarParaLogin($email);
+
+        if (!$dados || !password_verify($senha, $dados['senha'])) {
+            die("E-mail ou senha incorretos.");
+        }
+
+        session_regenerate_id(true);
+
+        $_SESSION['id'] = $dados['id'];
+        $_SESSION['nome'] = $dados['nome'];
+
+        header('Location: /../pages/index.php');
+
+    }
+
     public function cadastrar(){
         $nome = trim($_POST['nome']);
         $email = filter_var($_POST['email'] , FILTER_VALIDATE_EMAIL);

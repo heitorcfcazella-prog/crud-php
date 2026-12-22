@@ -42,4 +42,12 @@ class Usuario{
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
+
+    public function buscarParaLogin($email){
+        $query = "SELECT * FROM usuarios WHERE email = ?";
+        $stmt = $this->conn->prepare($query);
+        $stmt->execute([$email]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
 }
