@@ -13,7 +13,8 @@ $id = $_SESSION['usuario_id'];
 </head>
 <body>
     <form action="../controllers/UsuarioControllers.php" method="post">
-        <input type="hidden" name="alterar">
+        <input type="hidden" name="editar">
+        <input type="hidden" name="id_usuario" value="<?php echo htmlspecialchars($id); ?>">
         <h3>Altere as informações</h3>
         <label>Nome: </label>
         <input type="text" name="nome"><br>

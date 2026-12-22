@@ -1,4 +1,5 @@
 <?php
+session_start();
 
 require __DIR__ . "/../includes/db.php";
 require __DIR__ . "/../models/Usuario.php";
@@ -36,6 +37,29 @@ class UsuarioController{
         header('Location: /../pages/login.php');
         exit();
 
+    }
+
+    public function editar(){
+        $id = $_POST['id_usuario'];
+        $nome = trim($_POST['nome']);;
+        $email = filter_var($_POST['email'] , FILTER_VALIDATE_EMAIL);
+
+        if (empty($nome)) {
+            die("Nome vazio");
+        }
+
+        if (empty($_POST['email'])) {
+            die("Email vazio");
+        }
+
+        if (!$email) {
+            die("Email inválido");
+        }
+
+        $this->usuario->editar($id, $nome, $email);
+
+        header('Location: /../index.php');
+        exit();
     }
 }
 
