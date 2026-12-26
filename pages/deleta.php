@@ -1,14 +1,13 @@
 <?php
+include('./includes/header.php');
+
 session_start();
 
 if (!isset($_SESSION['id'])) {
-    header('Location: /../pages/login.php');
+    header('Location: pages/login.php');
     exit;
 }
-
-session_start();
-
-$id = $_SESSION['usuario_id'];
+$id = $_SESSION['id'];
 
 ?>
 <!DOCTYPE html>
