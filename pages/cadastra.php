@@ -1,10 +1,22 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['id'])) {
+    header('Location: /../pages/login.php');
+    exit;
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadastrar usuário</title>
 </head>
+
 <body>
     <form action="../controllers/UsuarioControllers.php" method="post">
         <h3>Cadastrar Usuário</h3>
@@ -18,4 +30,5 @@
         <input type="submit" value="Cadastrar">
     </form>
 </body>
+
 </html>
