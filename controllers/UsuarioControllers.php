@@ -86,14 +86,34 @@ class UsuarioController{
     }
 
     public function deletar(){
-        $id = $_POST['id_usuario'];
+        if (!isset($_SESSION['id'])) {
+            header('Location: ../pages/login.php');
+            exit;
+        }
+
+        $id = $_SESSION['id'];
+        $nomeDigitado = trim($_POST['nome']);
+
+        $infos = $this->usuario->buscarPorId($id);
+        if (!$infos) {
+            session_unset();
+            session_destroy();
+            header('Location: ../pages/login.php');
+            exit;
+        }
+
+        if ($infos['nome'] !== $nomeDigitado) {
+            header('Location: ../pages/deleta.php');
+            exit;
+        }
 
         $this->usuario->deletar($id);
 
-        header('Location: /../login.php');
-        exit();
+        session_unset();
+        session_destroy();
 
-        //fazer verificação de seu o nome está correto no if
+        header('Location: ../pages/login.php');
+        exit;
     }
 
     public function carregarDadosUsuario() {
