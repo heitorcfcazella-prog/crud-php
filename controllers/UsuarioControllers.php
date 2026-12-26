@@ -127,6 +127,10 @@ class UsuarioController{
 
         return $this->usuario->buscarPorId($id);
     }
+
+    public function listarUsuarios() {
+        return $this->usuario->listar();
+    }
 }
 
 $usuario = new Usuario($conn);
