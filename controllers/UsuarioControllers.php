@@ -23,7 +23,7 @@ class UsuarioController{
 
         $dados = $this->usuario->buscarParaLogin($email);
 
-        if (!$dados || !password_verify($senha, $dados['senha'])) {
+        if (!$dados || !password_verify($senha, $dados['senha_hash'])) {
             die("E-mail ou senha incorretos.");
         }
 
@@ -32,7 +32,7 @@ class UsuarioController{
         $_SESSION['id'] = $dados['id'];
         $_SESSION['nome'] = $dados['nome'];
 
-        header('Location: /../pages/index.php');
+        header('Location: /../index.php');
 
     }
 
@@ -101,7 +101,7 @@ $usuario = new Usuario($conn);
 $controller = new UsuarioController($usuario);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if ($_POST['acao'] === 'login'){
+    if ($_POST['acao'] === 'logar'){
         $controller->login();
     }
     elseif ($_POST['acao'] === 'cadastrar') {
