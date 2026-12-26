@@ -8,7 +8,7 @@
 <body>
     <form action="../controllers/UsuarioControllers.php" method="post">
         <h3>Logar</h3>
-        <input type="hidden" name="logar">
+        <input type="hidden" name="acao" value="logar">
         <label>E-mail: </label>
         <input type="text" name="email" required><br>
         <label>Senha: </label>

@@ -8,7 +8,7 @@
 <body>
     <form action="../controllers/UsuarioControllers.php" method="post">
         <h3>Cadastrar Usuário</h3>
-        <input type="hidden" name="cadastrar">
+        <input type="hidden" name="acao" value="cadastrar">
         <label>Nome: </label>
         <input type="text" name="nome" required><br>
         <label>E-mail: </label>

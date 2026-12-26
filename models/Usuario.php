@@ -10,7 +10,7 @@ class Usuario{
     }
 
     public function cadastrar($nome, $email, $senha){
-        $query = "INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)";
+        $query = "INSERT INTO usuarios (nome, email, senha_hash) VALUES (?, ?, ?)";
         $stmt = $this->conn->prepare($query);
         $stmt->execute([$nome, $email, $senha]);
     }

@@ -99,3 +99,18 @@ class UsuarioController{
 
 $usuario = new Usuario($conn);
 $controller = new UsuarioController($usuario);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if ($_POST['acao'] === 'login'){
+        $controller->login();
+    }
+    elseif ($_POST['acao'] === 'cadastrar') {
+        $controller->cadastrar();
+    }
+    elseif ($_POST['acao'] === 'editar') {
+        $controller->editar();
+    }
+    elseif ($_POST['acao'] === 'deletar') {
+        $controller->deletar();
+    }
+}

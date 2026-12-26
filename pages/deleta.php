@@ -13,7 +13,7 @@ $id = $_SESSION['usuario_id'];
 </head>
 <body>
     <form action="../controllers/UsuarioControllers.php" method="post">
-        <input type="hidden" name="deletar">
+        <input type="hidden" name="acao" value="deletar">
         <input type="hidden" name="id_usuario" value="<?php echo htmlspecialchars($id); ?>">
         <h3>Digite seu nome para confirmar a ação</h3>
         <label>Nome: </label>
