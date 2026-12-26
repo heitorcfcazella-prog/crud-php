@@ -63,7 +63,7 @@ class UsuarioController{
     }
 
     public function editar(){
-        $id = $_POST['id_usuario'];
+        $id = $_SESSION['id'];
         $nome = trim($_POST['nome']);;
         $email = filter_var($_POST['email'] , FILTER_VALIDATE_EMAIL);
 
@@ -94,6 +94,18 @@ class UsuarioController{
         exit();
 
         //fazer verificação de seu o nome está correto no if
+    }
+
+    public function carregarDadosUsuario() {
+
+        if (!isset($_SESSION['id'])) {
+            header('Location: /../pages/login.php');
+            exit;
+        }
+
+        $id = $_SESSION['id'];
+
+        return $this->usuario->buscarPorId($id);
     }
 }
 
