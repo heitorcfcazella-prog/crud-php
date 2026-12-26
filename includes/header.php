@@ -1,5 +1,6 @@
 <header>
-    <a href="atualiza.php">Atualizar</a>
-    <a href="deleta.php">Deletar</a>
-    <a href="login.php">Logar</a>
+    <a href="../pages/atualiza.php">Atualizar</a>
+    <a href="../pages/deleta.php">Deletar</a>
+    <a href="../pages/login.php">Logar</a>
+    <hr>
 </header>
