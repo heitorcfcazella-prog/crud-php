@@ -1,0 +1,9 @@
+CREATE DATABASE crud_poo;
+USE crud_poo;
+
+CREATE TABLE usuarios(
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	nome VARCHAR(120) NOT NULL,
+	email VARCHAR(200) NOT NULL,
+	senha_hash VARCHAR(255) NOT NULL
+);
