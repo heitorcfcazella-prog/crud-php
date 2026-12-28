@@ -3,6 +3,7 @@ session_start();
 
 require __DIR__ . "/../includes/db.php";
 require __DIR__ . "/../models/Usuario.php";
+require __DIR__ . "/../exceptions/UsuarioExceptions.php";
 
 
 class UsuarioController{
@@ -18,13 +19,13 @@ class UsuarioController{
         $senha = $_POST['senha'];
 
         if (!$email || empty($senha)) {
-            die("E-mail ou senha inválidos.");
+            throw new AutenticacaoException("E-mail ou senha inválidos.");
         }
 
         $dados = $this->usuario->buscarParaLogin($email);
 
         if (!$dados || !password_verify($senha, $dados['senha_hash'])) {
-            die("E-mail ou senha incorretos.");
+            throw new AutenticacaoException("E-mail ou senha incorretos.");
         }
 
         session_regenerate_id(true);
@@ -42,15 +43,11 @@ class UsuarioController{
         $senhaOriginal = $_POST['senha'];
 
         if (empty($nome)) {
-            die("Nome vazio");
+            throw new DadosUsuarioInvalidosException("Nome vazio.");
         }
 
-        if (empty($_POST['email'])) {
-            die("Email vazio");
-        }
-
-        if (!$email) {
-            die("Email inválido");
+        if (empty($_POST['email']) or !$email) {
+            throw new DadosUsuarioInvalidosException("Email vazio");
         }
 
         $senhaHash = password_hash($senhaOriginal, PASSWORD_DEFAULT);
@@ -67,15 +64,11 @@ class UsuarioController{
         $email = filter_var($_POST['email'] , FILTER_VALIDATE_EMAIL);
 
         if (empty($nome)) {
-            die("Nome vazio");
+            throw new DadosUsuarioInvalidosException("Nome vazio");
         }
 
-        if (empty($_POST['email'])) {
-            die("Email vazio");
-        }
-
-        if (!$email) {
-            die("Email inválido");
+        if (empty($_POST['email']) or !$email) {
+            throw new DadosUsuarioInvalidosException("Email inválido");
         }
 
         $this->usuario->editar($id, $nome, $email);
@@ -98,7 +91,7 @@ class UsuarioController{
             session_unset();
             session_destroy();
             header('Location: /../pages/login.php');
-            exit;
+            throw new UsuarioNaoEncontradoException("Usuário não encontrado");
         }
 
         if ($infos['nome'] !== $nomeDigitado) {
