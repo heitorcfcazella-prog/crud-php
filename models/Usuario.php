@@ -10,44 +10,74 @@ class Usuario{
     }
 
     public function cadastrar($nome, $email, $senha){
-        $query = "INSERT INTO usuarios (nome, email, senha_hash) VALUES (?, ?, ?)";
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute([$nome, $email, $senha]);
+        try {
+            $query = "INSERT INTO usuarios (nome, email, senha_hash) VALUES (?, ?, ?)";
+            $stmt = $this->conn->prepare($query);
+            $stmt->execute([$nome, $email, $senha]);
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+            echo ("Erro ao cadastrar");
+        }
+        
     }
 
     public function editar($id, $nome, $email){
-        $query = "UPDATE usuarios SET nome = ?, email = ? WHERE id = ?";
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute([$nome, $email, $id]);
+        try {
+            $query = "UPDATE usuarios SET nome = ?, email = ? WHERE id = ?";
+            $stmt = $this->conn->prepare($query);
+            $stmt->execute([$nome, $email, $id]);
+        } catch (PDOException $e){
+            error_log($e->getMessage());
+            echo ("Erro ao editar informações");
+        }
     }
 
     public function deletar($id){
-        $query = "DELETE FROM usuarios WHERE id = ?";
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute([$id]);
+        try {
+            $query = "DELETE FROM usuarios WHERE id = ?";
+            $stmt = $this->conn->prepare($query);
+            $stmt->execute([$id]);
+        } catch (PDOException $e){
+            error_log($e->getMessage());
+            echo ("Erro ao editar informações");
+        }
     }
 
     public function listar(){
-        $query = "SELECT nome, email FROM usuarios";
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute();
+        try{
+            $query = "SELECT nome, email FROM usuarios";
+            $stmt = $this->conn->prepare($query);
+            $stmt->execute();
 
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (PDOException $e){
+            error_log($e->getMessage());
+            echo ("Erro ao pegar informações");
+        }
     }
 
     public function buscarPorId($id){
-        $query = "SELECT nome, email FROM usuarios WHERE id = ?";
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute([$id]);
+        try{
+            $query = "SELECT nome, email FROM usuarios WHERE id = ?";
+            $stmt = $this->conn->prepare($query);
+            $stmt->execute([$id]);
+            
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+        } catch (PDOException $e){
+            error_log($e->getMessage());
+        }
 
-        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
     public function buscarParaLogin($email){
-        $query = "SELECT * FROM usuarios WHERE email = ?";
-        $stmt = $this->conn->prepare($query);
-        $stmt->execute([$email]);
+        try {
+            $query = "SELECT * FROM usuarios WHERE email = ?";
+            $stmt = $this->conn->prepare($query);
+            $stmt->execute([$email]);
 
-        return $stmt->fetch(PDO::FETCH_ASSOC);
+            return $stmt->fetch(PDO::FETCH_ASSOC);
+            } catch (PDOException $e){
+                error_log($e->getMessage());
+            }
     }
 }
