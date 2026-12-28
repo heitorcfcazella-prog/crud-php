@@ -87,7 +87,7 @@ class UsuarioController{
 
     public function deletar(){
         if (!isset($_SESSION['id'])) {
-            header('Location: ../pages/login.php');
+            header('Location: /../pages/login.php');
             exit;
         }
 
@@ -98,12 +98,12 @@ class UsuarioController{
         if (!$infos) {
             session_unset();
             session_destroy();
-            header('Location: ../pages/login.php');
+            header('Location: /../pages/login.php');
             exit;
         }
 
         if ($infos['nome'] !== $nomeDigitado) {
-            header('Location: ../pages/deleta.php');
+            header('Location: /../pages/deleta.php');
             exit;
         }
 
@@ -112,7 +112,7 @@ class UsuarioController{
         session_unset();
         session_destroy();
 
-        header('Location: ../pages/login.php');
+        header('Location: /../pages/login.php');
         exit;
     }
 
