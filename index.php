@@ -3,6 +3,11 @@ include('./includes/header.php');
 
 session_start();
 
+if (!isset($_SESSION['id'])) {
+    header('Location: /../pages/login.php');
+    exit;
+}
+
 require __DIR__ . "/controllers/UsuarioControllers.php";
 
 $usuarios = $controller->listarUsuarios();
@@ -21,6 +26,7 @@ $usuarios = $controller->listarUsuarios();
     <?php if (empty($usuarios)): ?>
 
         <p>Nenhum usuário cadastrado.</p>
+        <hr>
 
     <?php else: ?>
 
@@ -33,6 +39,11 @@ $usuarios = $controller->listarUsuarios();
         <?php endforeach; ?>
 
     <?php endif; ?>
+
+    <form action="../controllers/UsuarioControllers.php" method="post">
+        <input type="hidden" name="acao" value="deslogar">
+        <input type="submit" value="Deslogar">
+    </form>
 </body>
 
 </html>

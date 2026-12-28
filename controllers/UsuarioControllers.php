@@ -131,6 +131,15 @@ class UsuarioController{
     public function listarUsuarios() {
         return $this->usuario->listar();
     }
+
+    public function deslogar(){
+        session_start();
+        $_SESSION = [];
+        session_destroy();
+
+        header('Location: /../pages/login.php');
+        exit;
+    }
 }
 
 $usuario = new Usuario($conn);
@@ -148,5 +157,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     elseif ($_POST['acao'] === 'deletar') {
         $controller->deletar();
+    }
+    elseif ($_POST['acao'] === 'deslogar') {
+        $controller->deslogar();
     }
 }
