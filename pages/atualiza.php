@@ -8,8 +8,6 @@ if (!isset($_SESSION['id'])) {
     exit;
 }
 
-session_start();
-
 require __DIR__ . "/../controllers/UsuarioControllers.php";
 
 $dadosUsuario = $controller->carregarDadosUsuario();
