@@ -57,7 +57,6 @@ class UsuarioController{
 
         $this->usuario->cadastrar($nome, $email, $senhaHash);
 
-        header('Location: /../pages/login.php');
         exit();
 
     }
